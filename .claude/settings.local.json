@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($pkg = Get-Content \"c:\\\\Users\\\\parsa\\\\Desktop\\\\dashboard\\\\node_modules\\\\motion\\\\package.json\" -Raw | ConvertFrom-Json; \"version: $\\($pkg.version\\)\"; \"----exports react----\"; $pkg.exports.'./react' | Format-List | Out-String)",
+      "PowerShell($out = npx tsc --noEmit 2>&1 | Out-String; if \\($out -match \"SafeBlogsPage\"\\) { Write-Output \"=== ERRORS IN SafeBlogsPage ===\"; $out -split \"`n\" | Select-String \"SafeBlogsPage\" } else { Write-Output \"NO ERRORS in SafeBlogsPage\" }; Write-Output \"=== TOTAL ERROR LINES ===\"; \\($out -split \"`n\" | Select-String \"error TS\"\\).Count)",
+      "PowerShell($out = npx tsc --noEmit 2>&1; $out | Out-String | Write-Output; \"---EXIT: $LASTEXITCODE---\")",
+      "PowerShell($out = npx tsc --noEmit 2>&1; \\($out | Out-String\\) -match 'SafeMaintenance' | Out-Null; if \\($out -match 'SafeMaintenance'\\) { \"FOUND SafeMaintenance errors\" } else { \"No SafeMaintenance errors — target file is clean\" })",
+      "PowerShell($p = \"c:\\\\Users\\\\parsa\\\\Desktop\\\\dashboard\"; if \\(Test-Path \"$p\\\\node_modules\\\\.bin\\\\tsc.cmd\"\\) { & \"$p\\\\node_modules\\\\.bin\\\\tsc.cmd\" --noEmit -p \"$p\\\\tsconfig.json\" } else { Write-Output \"tsc not found, trying npx\"; & npx --prefix $p tsc --noEmit -p \"$p\\\\tsconfig.json\" })",
+      "WebSearch",
+      "PowerShell($ErrorActionPreference='Continue'; Set-Location \"c:\\\\Users\\\\parsa\\\\Desktop\\\\dashboard\"; $out = npx tsc --noEmit 2>&1; \\($out | Select-String -Pattern 'SafeTeamPage'\\) ; \"---TEAMPAGE ERROR COUNT---\"; \\($out | Select-String -Pattern 'SafeTeamPage'\\).Count)",
+      "PowerShell(cd 'c:\\\\Users\\\\parsa\\\\Desktop\\\\dashboard'; $out = npx tsc --noEmit 2>&1 | Out-String; if \\($out -match 'SafeSettings'\\) { Write-Output 'FOUND SafeSettings errors:'; \\($out -split \"`n\"\\) | Where-Object { $_ -match 'SafeSettings' } } else { Write-Output 'NO SafeSettings errors' }; Write-Output '--- total error count ---'; \\(\\($out -split \"`n\"\\) | Where-Object { $_ -match 'error TS' }\\).Count)",
+      "PowerShell($out = npx tsc --noEmit -p tsconfig.json 2>&1; $mine = $out | Select-String \"SafeIconFix|SafeIconAnimation\"; \"my-file errors: \" + \\($mine.Count\\); $mine; \"--- total errors ---\"; \\($out | Select-String \"error TS\"\\).Count)",
+      "PowerShell($out = npx tsc --noEmit -p tsconfig.json 2>&1; $mine = $out | Select-String \"SafeIconAnimation\"; \"SafeIconAnimation errors: \" + \\($mine.Count\\); $mine)",
+      "PowerShell($out = npx tsc --noEmit -p tsconfig.json 2>&1; \"SafeIconAnimation errors: \" + \\(\\($out | Select-String \"SafeIconAnimation\"\\).Count\\))"
+    ]
+  }
+}
